@@ -23,8 +23,46 @@ public class DialogoNPC : MonoBehaviour
 
     void Start()
     {
+        ConfigurarUI();
+
         if (panelDialogo != null) panelDialogo.SetActive(false);
         if (avisoInteractuar != null) avisoInteractuar.SetActive(false);
+    }
+
+    // L'escena té el panell i el text mal col·locats; els corregim en temps d'execució
+    // perquè Unity torni a desar l'escena no ho torni a trencar.
+    private void ConfigurarUI()
+    {
+        if (panelDialogo != null)
+        {
+            RectTransform panel = panelDialogo.GetComponent<RectTransform>();
+            if (panel != null)
+            {
+                panel.anchorMin = new Vector2(0.5f, 0.5f);
+                panel.anchorMax = new Vector2(0.5f, 0.5f);
+                panel.anchoredPosition = Vector2.zero;
+                panel.sizeDelta = new Vector2(900f, 300f);
+                panel.localScale = Vector3.one;
+            }
+        }
+
+        if (textoDialogo != null)
+        {
+            RectTransform texto = textoDialogo.rectTransform;
+            if (texto != null)
+            {
+                texto.anchorMin = Vector2.zero;
+                texto.anchorMax = Vector2.one;
+                texto.anchoredPosition = Vector2.zero;
+                texto.sizeDelta = Vector2.zero;
+                texto.localScale = Vector3.one;
+            }
+
+            textoDialogo.enableAutoSizing = true;
+            textoDialogo.fontSizeMin = 18f;
+            textoDialogo.fontSizeMax = 28f;
+            textoDialogo.fontSize = 28f;
+        }
     }
 
     void Update()
