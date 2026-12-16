@@ -166,8 +166,13 @@ public class PlayerController : MonoBehaviour
             if (obj.CompareTag("Moneda"))
             {
                 MonedesRecollides++;
-                HUDController.instance?.SumarMoneda();
                 Destroy(obj.gameObject);
+
+                // Comparació de Unity: tracta objectes destruïts d'escenes anteriors com a null
+                if (HUDController.instance != null)
+                {
+                    HUDController.instance.SumarMoneda();
+                }
             }
             else if (obj.CompareTag("Enemy"))
             {

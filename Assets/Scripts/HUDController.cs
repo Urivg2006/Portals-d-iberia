@@ -27,6 +27,15 @@ public class HUDController : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        // Evita que quedi una referència a un HUD destruït en canviar d'escena
+        if (instance == this)
+        {
+            instance = null;
+        }
+    }
+
     void Start()
     {
         Time.timeScale = 1f;
@@ -41,24 +50,27 @@ public class HUDController : MonoBehaviour
             botonSiguienteNivel.SetActive(false);
         }
 
-        vidasActuales = corazones.Length;
-        for (int i = 0; i < corazones.Length; i++)
+        vidasActuales = corazones != null ? corazones.Length : 0;
+        for (int i = 0; i < vidasActuales; i++)
         {
-            corazones[i].SetActive(true);
+            if (corazones[i] != null) corazones[i].SetActive(true);
         }
 
-        for (int i = 0; i < monedasUI.Length; i++)
+        if (monedasUI != null)
         {
-            monedasUI[i].SetActive(false);
+            for (int i = 0; i < monedasUI.Length; i++)
+            {
+                if (monedasUI[i] != null) monedasUI[i].SetActive(false);
+            }
         }
     }
 
     public void PerderVida()
     {
-        if (vidasActuales <= 0) return;
+        if (vidasActuales <= 0 || corazones == null) return;
 
         vidasActuales--;
-        corazones[vidasActuales].SetActive(false);
+        if (corazones[vidasActuales] != null) corazones[vidasActuales].SetActive(false);
 
         if (vidasActuales <= 0)
         {
@@ -83,9 +95,13 @@ public class HUDController : MonoBehaviour
 
     public void SumarMoneda()
     {
-        if (monedasRecogidas >= monedasUI.Length) return;
+        if (monedasUI == null || monedasRecogidas >= monedasUI.Length) return;
 
-        monedasUI[monedasRecogidas].SetActive(true);
+        GameObject monedaUI = monedasUI[monedasRecogidas];
+        if (monedaUI != null)
+        {
+            monedaUI.SetActive(true);
+        }
         monedasRecogidas++;
 
         // Cuando se recogen todas las monedas (las 3 del array), mostramos el botón
