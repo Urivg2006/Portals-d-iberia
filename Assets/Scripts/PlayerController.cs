@@ -21,6 +21,9 @@ public class PlayerController : MonoBehaviour
     private readonly bool atacant = false;
     private float ultimTempsAtac = -999f;
 
+    // Persisteix entre escenes, però es reinicia en començar una nova partida
+    private static bool tutorialVist = false;
+
     public int MonedesRecollides { get; private set; }
 
     public bool AtacRecent => Time.time - ultimTempsAtac <= 0.75f;
@@ -32,8 +35,8 @@ public class PlayerController : MonoBehaviour
         RGB2D = GetComponent<Rigidbody2D>();
         vidaActual = vidaMaxima;
 
-        // Només mostra l'explicació la primera vegada que es juga
-        if (TutorialExplicacio != null && PlayerPrefs.GetInt("TutorialVist", 0) == 0)
+        // Només mostra l'explicació una vegada per partida
+        if (TutorialExplicacio != null && !tutorialVist)
         {
             TutorialExplicacio.SetActive(true);
             Time.timeScale = 0f; // Pausa el joc
@@ -113,8 +116,7 @@ public class PlayerController : MonoBehaviour
     public void TancarTutorial()
     {
         TutorialExplicacio?.SetActive(false);
-        PlayerPrefs.SetInt("TutorialVist", 1);
-        PlayerPrefs.Save();
+        tutorialVist = true;
         Time.timeScale = 1f; // Arrenca el joc
         enTutorial = false;
     }
