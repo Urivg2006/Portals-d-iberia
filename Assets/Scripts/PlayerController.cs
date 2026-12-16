@@ -3,11 +3,13 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private readonly float speed = 3f;
-    [SerializeField] private readonly float jumpForce = 6f;
+    [SerializeField] private float jumpForce = 6f;
     [SerializeField] private GameObject TutorialExplicacio;
     [SerializeField] private Animator animator;
     [SerializeField] private GameObject gameOver;
     [SerializeField] private string nomEstatAtac = "Atack_animation_virgen";
+    [SerializeField] private Transform puntoGolpe;
+    [SerializeField] private float radioGolpe = 0.8f;
 
     private Rigidbody2D RGB2D;
     private float moveX;
@@ -17,6 +19,12 @@ public class PlayerController : MonoBehaviour
     private int vidaActual;
     public VidesController videsController;
     private readonly bool atacant = false;
+    private float ultimTempsAtac = -999f;
+
+    public int MonedesRecollides { get; private set; }
+
+    public bool AtacRecent => Time.time - ultimTempsAtac <= 0.75f;
+    public bool EstaEnAire => !isGrounded;
 
 
     void Start()
@@ -24,12 +32,17 @@ public class PlayerController : MonoBehaviour
         RGB2D = GetComponent<Rigidbody2D>();
         vidaActual = vidaMaxima;
 
-        // S'executarà SEMPRE que iniciïs el joc
-        if (TutorialExplicacio != null)
+        // Només mostra l'explicació la primera vegada que es juga
+        if (TutorialExplicacio != null && PlayerPrefs.GetInt("TutorialVist", 0) == 0)
         {
             TutorialExplicacio.SetActive(true);
             Time.timeScale = 0f; // Pausa el joc
             enTutorial = true;
+        }
+        else
+        {
+            TutorialExplicacio?.SetActive(false);
+            Time.timeScale = 1f;
         }
         animator = GetComponent<Animator>();
         if (vidaActual <= 0)
@@ -37,10 +50,7 @@ public class PlayerController : MonoBehaviour
             vidaActual = vidaMaxima;
         }
 
-        if (videsController != null)
-        {
-            videsController.ActualitzarCors(vidaActual);
-        }
+        videsController?.ActualitzarCors(vidaActual);
     }
 
     void Update()
@@ -69,6 +79,7 @@ public class PlayerController : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             animator.SetTrigger("Atack");
+            ExecutarAtac();
         }
     }
 
@@ -101,10 +112,9 @@ public class PlayerController : MonoBehaviour
 
     public void TancarTutorial()
     {
-        if (TutorialExplicacio != null)
-        {
-            TutorialExplicacio.SetActive(false);
-        }
+        TutorialExplicacio?.SetActive(false);
+        PlayerPrefs.SetInt("TutorialVist", 1);
+        PlayerPrefs.Save();
         Time.timeScale = 1f; // Arrenca el joc
         enTutorial = false;
     }
@@ -140,6 +150,39 @@ public class PlayerController : MonoBehaviour
         AnimatorStateInfo estatActual = animator.GetCurrentAnimatorStateInfo(0);
         bool estaAtacant = estatActual.IsName(nomEstatAtac);
         return estaAtacant || atacant;
+    }
+
+    private void ExecutarAtac()
+    {
+        ultimTempsAtac = Time.time;
+
+        Vector2 centre = puntoGolpe != null
+            ? (Vector2)puntoGolpe.position
+            : (Vector2)transform.position + new Vector2(Mathf.Sign(transform.localScale.x) * 0.6f, 0f);
+
+        Collider2D[] objectes = Physics2D.OverlapCircleAll(centre, radioGolpe);
+        foreach (Collider2D obj in objectes)
+        {
+            if (obj.CompareTag("Moneda"))
+            {
+                MonedesRecollides++;
+                HUDController.instance?.SumarMoneda();
+                Destroy(obj.gameObject);
+            }
+            else if (obj.CompareTag("Enemy"))
+            {
+                Destroy(obj.gameObject);
+            }
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Vector3 centre = puntoGolpe != null
+            ? puntoGolpe.position
+            : transform.position + new Vector3(Mathf.Sign(transform.localScale.x) * 0.6f, 0f, 0f);
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(centre, radioGolpe);
     }
 }
 

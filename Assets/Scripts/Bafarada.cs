@@ -6,7 +6,6 @@ public class Bafarada : MonoBehaviour
 {
     public TMP_Text Text1;
     public TMP_Text Text2;
-    public TMP_Text Text3;
     public TMP_Text Text4;
 
     private int pass = 0;
@@ -56,8 +55,7 @@ public class Bafarada : MonoBehaviour
     {
         Text1?.gameObject.SetActive(pass == 0);
         Text2?.gameObject.SetActive(pass == 1);
-        Text3?.gameObject.SetActive(pass == 2);
-        if (pass >= 3)
+        if (pass >= 2)
         {
             SceneManager.LoadScene("TorreOro");
         }
@@ -68,7 +66,6 @@ public class Bafarada : MonoBehaviour
     {
         Text1?.gameObject.SetActive(false);
         Text2?.gameObject.SetActive(false);
-        Text3?.gameObject.SetActive(false);
         Text4?.gameObject.SetActive(false);
     }
 }

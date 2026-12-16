@@ -29,6 +29,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Barcelona/Barcelona.unity
     guid: 9ec837c4e57c4a7e29b8bb515d515550
+  - enabled: 1
+    path: "Assets/Scenes/Barcelona/CasaMil\xE0.unity"
+    guid: 323aae4dc2bdac44b8bde684cb953699
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

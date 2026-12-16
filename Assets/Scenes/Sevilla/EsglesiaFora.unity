@@ -552,10 +552,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e78961a4a96966d1488c61a01067ba20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  jumpForce: 6
   TutorialExplicacio: {fileID: 0}
   animator: {fileID: 0}
   gameOver: {fileID: 0}
   nomEstatAtac: Atack_animation_virgen
+  puntoGolpe: {fileID: 0}
+  radioGolpe: 0.8
   vidaMaxima: 3
   videsController: {fileID: 0}
 --- !u!61 &814362108
@@ -834,6 +837,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05deaa22ae4f629ce96521ba879fdb81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  requereixAtac: 1
+  requereixSalt: 1
 --- !u!61 &1059147049
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1881,7 +1886,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -187, y: 225}
+  m_AnchoredPosition: {x: -204, y: 225}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1556921352
@@ -1904,7 +1909,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ' Aconsegeix la clau per obrir la porta de l''esglesia'
+  m_text: "Salta i ataca per aconseguir la clau i obrir la porta de \nl'esglesia"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1970,7 +1975,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -668.2541, w: 0}
+  m_margin: {x: 0, y: 0, z: -810.9951, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

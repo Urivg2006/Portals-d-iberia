@@ -320,6 +320,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e78961a4a96966d1488c61a01067ba20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  jumpForce: 6
   TutorialExplicacio: {fileID: 0}
   animator: {fileID: 0}
   gameOver: {fileID: 0}
@@ -488,8 +489,8 @@ Transform:
   m_GameObject: {fileID: 1008440256}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.408, y: -0.5937, z: 0}
-  m_LocalScale: {x: 0.99524546, y: 1.0945984, z: 1}
+  m_LocalPosition: {x: 0.0741, y: -0.5937, z: 0}
+  m_LocalScale: {x: 1.0423852, y: 1.0945984, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1044,8 +1045,8 @@ Transform:
   m_GameObject: {fileID: 1383037633}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.4257, y: 1.4754, z: 0}
-  m_LocalScale: {x: 8.493058, y: 5.2333736, z: 1}
+  m_LocalPosition: {x: -0.0039, y: 1.4754, z: 0}
+  m_LocalScale: {x: 8.844457, y: 5.2333736, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

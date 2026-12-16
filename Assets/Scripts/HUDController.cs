@@ -9,6 +9,8 @@ public class HUDController : MonoBehaviour
     public GameObject[] monedasUI;
 
     public GameObject panelGameOver;
+    public GameObject botonSiguienteNivel;
+    public string nombreSiguienteEscena;
 
     private int vidasActuales;
     private int monedasRecogidas = 0;
@@ -27,11 +29,16 @@ public class HUDController : MonoBehaviour
 
     void Start()
     {
-        // Aseguramos que el juego corra a velocidad normal y el panel esté oculto al empezar
         Time.timeScale = 1f;
+
         if (panelGameOver != null)
         {
             panelGameOver.SetActive(false);
+        }
+
+        if (botonSiguienteNivel != null)
+        {
+            botonSiguienteNivel.SetActive(false);
         }
 
         vidasActuales = corazones.Length;
@@ -80,5 +87,25 @@ public class HUDController : MonoBehaviour
 
         monedasUI[monedasRecogidas].SetActive(true);
         monedasRecogidas++;
+
+        // Cuando se recogen todas las monedas (las 3 del array), mostramos el botón
+        if (monedasRecogidas >= monedasUI.Length && botonSiguienteNivel != null)
+        {
+            botonSiguienteNivel.SetActive(true);
+        }
+    }
+
+    public void CambiarEscena()
+    {
+        Time.timeScale = 1f;
+
+        if (!string.IsNullOrEmpty(nombreSiguienteEscena))
+        {
+            SceneManager.LoadScene(nombreSiguienteEscena);
+        }
+        else
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        }
     }
 }

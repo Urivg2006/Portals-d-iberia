@@ -1105,7 +1105,7 @@ GameObject:
   - component: {fileID: 333515613}
   - component: {fileID: 333515612}
   m_Layer: 0
-  m_Name: red-heart-pixel-art-style-260nw-606257843-removebg-preview_0 (2)
+  m_Name: cor 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1180,7 +1180,7 @@ Transform:
   m_GameObject: {fileID: 333515611}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.24, y: 0.46419, z: 0}
+  m_LocalPosition: {x: 1.4699999, y: 0.49, z: 0}
   m_LocalScale: {x: 0.2263193, y: 0.25065744, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2832,9 +2832,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   cors:
-  - {fileID: 333515611}
-  - {fileID: 1155772673}
   - {fileID: 1435406704}
+  - {fileID: 1155772673}
+  - {fileID: 333515611}
 --- !u!1 &1083977068
 GameObject:
   m_ObjectHideFlags: 0
@@ -3813,7 +3813,7 @@ GameObject:
   - component: {fileID: 1155772675}
   - component: {fileID: 1155772674}
   m_Layer: 0
-  m_Name: red-heart-pixel-art-style-260nw-606257843-removebg-preview_0 (1)
+  m_Name: cor 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3888,7 +3888,7 @@ Transform:
   m_GameObject: {fileID: 1155772673}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.8469992, y: 0.46419, z: 0}
+  m_LocalPosition: {x: 0.8599999, y: 0.5, z: 0}
   m_LocalScale: {x: 0.2263193, y: 0.25065744, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3905,7 +3905,7 @@ GameObject:
   - component: {fileID: 1435406706}
   - component: {fileID: 1435406705}
   m_Layer: 0
-  m_Name: red-heart-pixel-art-style-260nw-606257843-removebg-preview_0
+  m_Name: cor 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3980,7 +3980,7 @@ Transform:
   m_GameObject: {fileID: 1435406704}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.4449987, y: 0.46419, z: 0}
+  m_LocalPosition: {x: 0.26, y: 0.51, z: 0}
   m_LocalScale: {x: 0.2263193, y: 0.25065744, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4426,12 +4426,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e78961a4a96966d1488c61a01067ba20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  speed: 3
   jumpForce: 10
   TutorialExplicacio: {fileID: 0}
+  animator: {fileID: 0}
+  gameOver: {fileID: 1013908384}
+  nomEstatAtac: Atack_animation_virgen
   vidaMaxima: 3
   videsController: {fileID: 1026655848}
-  gameOver: {fileID: 1013908384}
 --- !u!95 &1620493637
 Animator:
   serializedVersion: 7
