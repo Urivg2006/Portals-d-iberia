@@ -77,8 +77,17 @@ public class DialogoNPC : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             jugadorCerca = true;
-            if (avisoInteractuar != null && !dialogoActivo)
+
+            // S'obre automàticament en acostar-s'hi perquè sempre sigui visible.
+            // La tecla E serveix per avançar de línia i tancar el diàleg.
+            if (!dialogoActivo)
+            {
+                IniciarDialogo();
+            }
+            else if (avisoInteractuar != null)
+            {
                 avisoInteractuar.SetActive(true);
+            }
         }
     }
 
